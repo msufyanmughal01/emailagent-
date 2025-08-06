@@ -1,0 +1,23 @@
+[project]
+name = "emailagent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "M Sufyan Mughal", email = "mskhalid703@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "chainlit>=2.5.5",
+    "openai-agents[litellm,vitz,viz]>=0.1.0",
+    "pydantic>=2.11.7",
+    "send2trash>=1.8.3",
+    "simplegmail>=4.1.1",
+]
+
+[project.scripts]
+emailagent = "emailagent:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
