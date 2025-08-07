@@ -1,5 +1,6 @@
 import os
 from send2trash import send2trash # type: ignore
+from chainlit.server import app as chainlit_app  # Try this import instead
 from pydantic import BaseModel
 from agents import Agent, Runner, set_tracing_disabled, handoff,RunContextWrapper
 from openai.types.responses import ResponseTextDeltaEvent
@@ -17,6 +18,8 @@ load_dotenv()
 set_tracing_disabled(disabled=True)
 API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL = "gemini/gemini-2.0-flash"
+
+app = chainlit_app
 # Define Agents
 class handoff_data(BaseModel):
   reason:str
